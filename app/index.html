@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeBudget — November 2026</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">$</div>
+    <div>
+      <h1>HomeBudget</h1>
+      <p>The Rivera family &middot; November 2026</p>
+    </div>
+  </div>
+  <nav>
+    <a href="#/" data-nav="dashboard">Dashboard</a>
+    <a href="#/expenses" data-nav="expenses">Expenses</a>
+    <a href="#/calculator" data-nav="calculator">Calculator</a>
+    <a href="#/goals" data-nav="goals">Goals</a>
+  </nav>
+</header>
+
+<main>
+  <section id="view-dashboard" class="view">
+    <div class="stats" id="stats"></div>
+    <h2>Where the money goes</h2>
+    <p class="hint">Budget against what November has actually spent so far. Bars turn red past 90% of budget.</p>
+    <div class="cats" id="cats"></div>
+    <div class="note">
+      <strong>How this page is built.</strong> Every figure is the Rivera
+      family's real November: $5,200 take-home pay, $4,700 budgeted across
+      ten categories, $3,968 spent so far. Add an expense below and every
+      total on this page moves with it.
+    </div>
+  </section>
+
+  <section id="view-expenses" class="view" hidden>
+    <h2>November expenses</h2>
+    <p class="hint">Every receipt this month, newest first. Filter by category, or add your own.</p>
+    <div class="filters">
+      <label>Category
+        <select id="filter-cat">
+          <option value="">All categories</option>
+        </select>
+      </label>
+      <label>Search
+        <input id="filter-q" type="search" placeholder="Store or item">
+      </label>
+    </div>
+    <table class="tx">
+      <thead><tr><th>Date</th><th>Store</th><th>Category</th><th class="num">Amount</th><th></th></tr></thead>
+      <tbody id="tx-body"></tbody>
+    </table>
+    <p class="count" id="tx-count"></p>
+    <h3>Add an expense</h3>
+    <form id="add-form" class="add">
+      <label>Date <input id="add-date" type="text" value="27 Nov" required></label>
+      <label>Store <input id="add-store" type="text" placeholder="e.g. Costco" required></label>
+      <label>Category
+        <select id="add-cat"></select>
+      </label>
+      <label>Amount ($) <input id="add-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
+      <button type="submit">Add expense</button>
+    </form>
+  </section>
+
+  <section id="view-calculator" class="view" hidden>
+    <h2>The 50/30/20 calculator</h2>
+    <p class="hint">The classic split of take-home pay: 50% needs, 30% wants, 20% savings. Type your own pay and see your split, next to how the Riveras actually spend.</p>
+    <label class="income">Monthly take-home pay ($)
+      <input id="calc-income" type="number" min="0" step="10" value="5200">
+    </label>
+    <div class="split" id="split"></div>
+    <div class="compare" id="compare"></div>
+  </section>
+
+  <section id="view-goals" class="view" hidden>
+    <h2>Savings goals</h2>
+    <p class="hint">Three things the family is saving for, with what is already put aside.</p>
+    <div class="goals" id="goals"></div>
+    <div class="note">
+      <strong>The rule behind the goals.</strong> The $800 monthly savings
+      transfer is split by hand each month: $400 to the emergency fund,
+      $250 to the holiday, $150 to the car. At that pace the emergency fund
+      is full in about four months.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>HomeBudget — a working household budget site. Figures are the Rivera family's November 2026. Built for make.fun's best household budget site bounty.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
